@@ -1,0 +1,30 @@
+CREATE TABLE ProductEntity (
+id INTEGER NOT NULL PRIMARY KEY,
+title TEXT NOT NULL,
+price REAL NOT NULL,
+description TEXT NOT NULL,
+category TEXT NOT NULL,
+image TEXT NOT NULL,
+ratingRate REAL NOT NULL,
+ratingCount INTEGER NOT NULL
+);
+selectAllProducts:
+SELECT *
+FROM ProductEntity
+ORDER BY id ASC;
+selectProductById:
+SELECT  *
+FROM ProductEntity
+WHERE id = ?;
+selectProductsByCategory:
+SELECT *
+FROM ProductEntity
+WHERE category = ?
+ORDER BY title ASC;
+insertProduct:
+INSERT OR REPLACE  INTO ProductEntity(
+id, title, price, description, category,image, ratingRate, ratingCount
+)
+VALUES (?,?,?,?,?,?,?,?);
+deleteAllProducts:
+DELETE FROM ProductEntity;
